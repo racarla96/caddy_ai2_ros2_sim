@@ -57,3 +57,8 @@
 [submodule "src/mvsim"]
 	path = src/mvsim
 	url = https://github.com/MRPT/mvsim.git
+	branch = develop
+[submodule "caddy_ai2_ros2_steering_velocity_controller"]
+	path = src/caddy_ai2_ros2_steering_velocity_controller
+	url = git@github.com:racarla96/caddy_ai2_ros2_steering_velocity_controller.git
+	branch = jazzy

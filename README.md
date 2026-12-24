@@ -18,11 +18,12 @@ Paquete de integración para el carrito de golf eléctrico **Caddy AI2**, plataf
 | `caddy_ai2_ros2_camera_zed_2i` | `main` | Cámaras ZED 2i: fragmento URDF + sensor Gazebo `rgbd_camera` + launch de `zed-ros2-wrapper` |
 | `caddy_ai2_ros2_bicycle_to_ackermann_steering_adapter` | `jazzy` | Controlador ros2_control — conversión dirección |
 | `caddy_ai2_ros2_bicycle_to_ackermann_traction_adapter` | `jazzy` | Controlador ros2_control — conversión tracción |
+| `caddy_ai2_ros2_steering_velocity_controller` | `jazzy` | Controlador ros2_control — ángulo de dirección + velocidad lineal |
 | `caddy_ai2_ros2_robot_description_publisher` | `jazzy` | Publica URDF como topic transient-local |
 | `caddy_ai2_ros2_localization` | `main` | EKF (robot_localization): fusión odometría + IMU |
 | `caddy_ai2_ros2_navigation` | `main` | EasyNav: SLAM (slam_toolbox), AMCL, A*, Regulated Pure Pursuit (Ackermann) |
 | `caddy_ai2_ros2_mvsim_simulation` | `jazzy` | Simulación alternativa con MVSim (planta baja del parking, física 2D), generada desde `robot_params.yaml` |
-| `mvsim` | `2.3.2` (etiqueta) | [MVSim](https://github.com/MRPT/mvsim) de MRPT, sin modificar. `control:=ros2_control` necesita ros2_control para Ackermann, que la 2.0.0 no trae; se compila con colcon junto al resto |
+| `mvsim` | `develop` | [MVSim](https://github.com/MRPT/mvsim) de MRPT, sin modificar: ros2_control para Ackermann (#169) y vehículos Mecanum (#222). Se compila con colcon junto al resto |
 
 ---
 
@@ -74,6 +75,7 @@ colcon build --packages-select \
   caddy_ai2_ros2_camera_zed_2i \
   caddy_ai2_ros2_bicycle_to_ackermann_steering_adapter \
   caddy_ai2_ros2_bicycle_to_ackermann_traction_adapter \
+  caddy_ai2_ros2_steering_velocity_controller \
   caddy_ai2_ros2_robot_description_publisher \
   caddy_ai2_ros2_localization \
   caddy_ai2_ros2_navigation \
